@@ -14,12 +14,12 @@ jobs:
     uses: home/ansible/.gitea/workflows/deploy.yml@main
     with:
       ntfy_url: ${{ vars.NTFY_URL }}
-      deploy_host: ${{ vars.DEPLOY_HOST }}
+      deploy_host: immich.home.arpa
       deploy_path: /home/md/immich-app
       deploy_repository: ${{ vars.DEPLOY_REPOSITORY || 'https://gitea.{HOMELAB_DOMAIN}/home/immich.git' }}
       deploy_branch: main
       deploy_user: deploy
-      health_urls: http://${{ vars.DEPLOY_HOST }}:2283/api/server/ping
+      health_urls: http://immich.home.arpa:2283/api/server/ping
       health_delay: 45
       rollback_service: immich-server
     secrets:
